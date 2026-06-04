@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Ops Mafia — Lead Test Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c89343;
+    --gold-bright: #e2aa4e;
+    --gold-hover: #d9a44a;
+    --cream: #f1ece1;
+    --text: #e6e1d6;
+    --muted: #6b6358;
+    --bg: #0a0a0a;
+    --card: #121110;
+    --card-border: #241e15;
+    --input: #0e0d0a;
+    --input-border: #2c2519;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse 90% 55% at 50% -8%, rgba(140,92,26,0.18), transparent 60%), var(--bg);
+    background-attachment: fixed;
+    color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh;
+  }
+  .panel { max-width: 560px; margin: 0 auto; padding: 48px 24px 80px; }
+  .logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+  .logo-mark { width: 38px; height: 38px; border: 1.5px solid var(--gold); border-radius: 9px; display: flex; align-items: center; justify-content: center; color: var(--gold); }
+  .logo-mark svg { width: 19px; height: 19px; }
+  .logo-text { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: var(--cream); letter-spacing: 0.16em; text-transform: uppercase; }
+  .logo-accent { color: var(--gold); }
+  .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+  .eyebrow::before, .eyebrow::after { content: ''; height: 1px; width: 22px; background: rgba(200,147,67,0.4); }
+  .eyebrow::after { flex: 1; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: var(--cream); margin-bottom: 10px; letter-spacing: -0.01em; }
+  .subtitle { font-size: 14px; color: var(--muted); margin-bottom: 40px; line-height: 1.6; }
+  .section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #564e42; margin-bottom: 14px; }
+  .card { background: var(--card); border: 0.5px solid var(--card-border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .field input { background: var(--input); border: 0.5px solid var(--input-border); border-radius: 8px; padding: 10px 14px; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text); outline: none; transition: border-color 0.15s; width: 100%; }
+  .field input:focus { border-color: var(--gold); }
+  .field input::placeholder { color: #332d22; }
+  .campaigns-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .campaign-btn { background: var(--input); border: 0.5px solid var(--input-border); border-radius: 8px; padding: 11px 14px; font-family: 'Inter', sans-serif; font-size: 13px; color: #7a7264; cursor: pointer; text-align: left; transition: all 0.15s; display: flex; align-items: center; gap: 8px; width: 100%; }
+  .campaign-btn:hover { border-color: #3a3122; color: #a89c88; }
+  .campaign-btn.selected { border-color: var(--gold); color: var(--gold-bright); background: rgba(200,147,67,0.06); }
+  .campaign-dot { width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid currentColor; flex-shrink: 0; transition: background 0.15s; }
+  .campaign-btn.selected .campaign-dot { background: var(--gold); }
+  .campaign-tag { margin-left: auto; font-size: 10px; letter-spacing: 0.06em; opacity: 0.55; font-weight: 500; }
+  .selected-display { margin-top: 12px; padding: 10px 14px; background: rgba(200,147,67,0.05); border: 0.5px solid rgba(200,147,67,0.18); border-radius: 8px; font-size: 12px; color: var(--gold-bright); display: none; align-items: center; gap: 8px; }
+  .selected-display.visible { display: flex; }
+  .selected-display span { color: var(--muted); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .submit-btn { width: 100%; background: var(--gold); border: none; border-radius: 10px; padding: 15px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.03em; color: #1a1206; cursor: pointer; transition: all 0.15s; margin-bottom: 10px; }
+  .submit-btn:hover { background: var(--gold-hover); }
+  .submit-btn:active { transform: scale(0.99); }
+  .submit-btn:disabled { background: #2a2113; color: #5a4a28; cursor: not-allowed; transform: none; }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+  .divider-line { flex: 1; height: 0.5px; background: var(--card-border); }
+  .divider-text { font-size: 11px; color: #3d362b; letter-spacing: 0.08em; text-transform: uppercase; }
+  .delete-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .delete-input { flex: 1; background: var(--input); border: 0.5px solid var(--input-border); border-radius: 8px; padding: 10px 14px; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text); outline: none; transition: border-color 0.15s; }
+  .delete-input:focus { border-color: var(--red); }
+  .delete-input::placeholder { color: #332d22; }
+  .delete-btn { background: transparent; border: 0.5px solid #2a1a1a; border-radius: 8px; padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 13px; color: #7a4a4a; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+  .delete-btn:hover { border-color: var(--red); color: var(--red); background: rgba(248,113,113,0.05); }
+  .delete-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .reset-btn { width: 100%; background: transparent; border: 0.5px solid var(--card-border); border-radius: 10px; padding: 13px; font-family: 'Inter', sans-serif; font-size: 13px; color: #463e32; cursor: pointer; transition: all 0.15s; margin-bottom: 16px; }
+  .reset-btn:hover { border-color: #3a3122; color: var(--muted); }
+  .reset-btn.active { border-color: rgba(200,147,67,0.35); color: var(--gold-bright); }
+  .status { text-align: center; font-size: 13px; color: #3d362b; padding: 8px; min-height: 28px; transition: all 0.2s; letter-spacing: 0.02em; }
+  .status.success { color: var(--gold-bright); }
+  .status.error { color: var(--red); }
+  .status.loading { color: #8a8070; }
+  .footer-note { text-align: center; font-size: 11px; color: #3d362b; letter-spacing: 0.04em; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="panel">
+
+  <div class="logo-row">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+        <polyline points="2 17 12 22 22 17"/>
+        <polyline points="2 12 12 17 22 12"/>
+      </svg>
+    </div>
+    <div class="logo-text">SOLAR OPS <span class="logo-accent">MAFIA</span></div>
+  </div>
+
+  <div class="eyebrow">For Internal Testing</div>
+
+  <h1>Lead Test Panel</h1>
+  <p class="subtitle">Create a test lead in GHL, trigger the AI SMS workflow, then reset when done. Use YOUR own phone number so replies route back to the contact.</p>
+
+  <div class="card">
+    <div class="section-label">Contact Info</div>
+    <div class="field-row">
+      <div class="field">
+        <label>First Name</label>
+        <input type="text" id="firstName" value="TEST" placeholder="First name" />
+      </div>
+      <div class="field">
+        <label>Last Name</label>
+        <input type="text" id="lastName" value="Lead" placeholder="Last name" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Phone Number</label>
+      <input type="tel" id="phone" placeholder="+1 (000) 000-0000" />
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Campaign</div>
+    <div class="campaigns-grid">
+      <button class="campaign-btn" data-campaign="proposal stalled" onclick="selectCampaign(this)">
+        <span class="campaign-dot"></span>Proposal Stalled<span class="campaign-tag">BOOK</span>
+      </button>
+      <button class="campaign-btn" data-campaign="no show" onclick="selectCampaign(this)">
+        <span class="campaign-dot"></span>No Show<span class="campaign-tag">BOOK</span>
+      </button>
+      <button class="campaign-btn" data-campaign="d2d" onclick="selectCampaign(this)">
+        <span class="campaign-dot"></span>D2D<span class="campaign-tag">BOOK</span>
+      </button>
+      <button class="campaign-btn" data-campaign="beforeinstall" onclick="selectCampaign(this)">
+        <span class="campaign-dot"></span>Before Install<span class="campaign-tag">REASSURE</span>
+      </button>
+      <button class="campaign-btn" data-campaign="referral request" onclick="selectCampaign(this)">
+        <span class="campaign-dot"></span>Referral<span class="campaign-tag">CAPTURE</span>
+      </button>
+      <button class="campaign-btn" data-campaign="" onclick="selectCampaign(this)">
+        <span class="campaign-dot"></span>No Campaign<span class="campaign-tag">F</span>
+      </button>
+    </div>
+    <div class="selected-display" id="selectedDisplay">
+      <span>Tag:</span>
+      <strong id="selectedTag"></strong>
+    </div>
+  </div>
+
+  <button class="submit-btn" id="submitBtn" onclick="createLead()">Create &amp; Trigger Workflow</button>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">Reset</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Delete contact by phone</div>
+    <div class="delete-row">
+      <input type="tel" class="delete-input" id="deletePhone" placeholder="+1 (000) 000-0000" />
+      <button class="delete-btn" id="deleteBtn" onclick="deleteByPhone()">Find &amp; Delete</button>
+    </div>
+  </div>
+
+  <button class="reset-btn" id="resetBtn" onclick="resetContact()">Delete Last Created Contact</button>
+  <div class="status" id="status">Ready to test</div>
+  <div class="footer-note">Local use only &bull; Rotate the token after testing</div>
+
+</div>
+
+<script>
+  // Live token below. Keep this file LOCAL only. Rotate this token in GHL after the demo.
+  const API_KEY = 'pit-3089e93d-a820-443d-856e-30cd7c65c91d';
+  const LOCATION_ID = '8w0u6rqmMplZQ8KvLtvw';
+  const BASE_URL = 'https://services.leadconnectorhq.com';
+  let selectedCampaign = null;
+  let createdContactId = null;
+
+  function selectCampaign(btn) {
+    document.querySelectorAll('.campaign-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedCampaign = btn.dataset.campaign;
+    const tag = document.getElementById('selectedTag');
+    tag.textContent = selectedCampaign === '' ? '(none — Flow F)' : selectedCampaign;
+    document.getElementById('selectedDisplay').classList.add('visible');
+  }
+
+  function setStatus(msg, type = '') {
+    const el = document.getElementById('status');
+    el.textContent = msg;
+    el.className = 'status ' + type;
+  }
+
+  async function createLead() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!phone) { setStatus('Phone number is required', 'error'); return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    setStatus('Creating contact...', 'loading');
+
+    try {
+      const tags = selectedCampaign ? [selectedCampaign] : [];
+      const res = await fetch(`${BASE_URL}/contacts/`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${API_KEY}`,
+          'Version': '2021-07-28',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ firstName, lastName, phone, locationId: LOCATION_ID, tags })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || JSON.stringify(data));
+      createdContactId = data.contact?.id;
+      const label = selectedCampaign || 'No Campaign (Flow F)';
+      setStatus(`Contact created — tag: "${label}"`, 'success');
+      document.getElementById('resetBtn').classList.add('active');
+      document.getElementById('deletePhone').value = phone;
+    } catch (err) {
+      setStatus('Error: ' + err.message, 'error');
+      btn.disabled = false;
+    }
+  }
+
+  async function deleteContact(contactId) {
+    const res = await fetch(`${BASE_URL}/contacts/${contactId}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${API_KEY}`, 'Version': '2021-07-28' }
+    });
+    if (!res.ok) throw new Error('Delete failed');
+  }
+
+  async function resetContact() {
+    if (!createdContactId) { setStatus('No contact from this session to delete', 'error'); return; }
+    setStatus('Deleting contact...', 'loading');
+    try {
+      await deleteContact(createdContactId);
+      createdContactId = null;
+      document.getElementById('submitBtn').disabled = false;
+      document.getElementById('phone').value = '';
+      document.getElementById('deletePhone').value = '';
+      document.querySelectorAll('.campaign-btn').forEach(b => b.classList.remove('selected'));
+      document.getElementById('selectedDisplay').classList.remove('visible');
+      document.getElementById('resetBtn').classList.remove('active');
+      selectedCampaign = null;
+      setStatus('Contact deleted. Ready to test again.', 'success');
+      setTimeout(() => setStatus('Ready to test'), 3000);
+    } catch (err) {
+      setStatus('Error: ' + err.message, 'error');
+    }
+  }
+
+  async function deleteByPhone() {
+    const phone = document.getElementById('deletePhone').value.trim();
+    if (!phone) { setStatus('Enter a phone number to search', 'error'); return; }
+
+    const btn = document.getElementById('deleteBtn');
+    btn.disabled = true;
+    setStatus('Searching for contact...', 'loading');
+
+    try {
+      const encoded = encodeURIComponent(phone);
+      const res = await fetch(`${BASE_URL}/contacts/?locationId=${LOCATION_ID}&query=${encoded}`, {
+        headers: { 'Authorization': `Bearer ${API_KEY}`, 'Version': '2021-07-28' }
+      });
+      const data = await res.json();
+      const contacts = data.contacts || [];
+
+      if (contacts.length === 0) {
+        setStatus('No contact found with that phone number', 'error');
+        btn.disabled = false;
+        return;
+      }
+
+      let deleted = 0;
+      for (const contact of contacts) {
+        await deleteContact(contact.id);
+        deleted++;
+      }
+
+      if (createdContactId && contacts.find(c => c.id === createdContactId)) {
+        createdContactId = null;
+        document.getElementById('submitBtn').disabled = false;
+        document.getElementById('resetBtn').classList.remove('active');
+      }
+
+      document.getElementById('deletePhone').value = '';
+      selectedCampaign = null;
+      document.querySelectorAll('.campaign-btn').forEach(b => b.classList.remove('selected'));
+      document.getElementById('selectedDisplay').classList.remove('visible');
+
+      setStatus(`${deleted} contact${deleted > 1 ? 's' : ''} deleted. Ready to test again.`, 'success');
+      setTimeout(() => setStatus('Ready to test'), 3000);
+
+    } catch (err) {
+      setStatus('Error: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
