@@ -119,24 +119,13 @@
   <div class="card">
     <div class="section-label">Campaign</div>
     <div class="campaigns-grid">
-      <button class="campaign-btn" data-campaign="proposal stalled" onclick="selectCampaign(this)">
-        <span class="campaign-dot"></span>Proposal Stalled<span class="campaign-tag">BOOK</span>
+      <button class="campaign-btn" data-campaign="fb ads" onclick="selectCampaign(this)">
+        <span class="campaign-dot"></span>FB Ads<span class="campaign-tag">INBOUND</span>
       </button>
-      <button class="campaign-btn" data-campaign="no show" onclick="selectCampaign(this)">
-        <span class="campaign-dot"></span>No Show<span class="campaign-tag">BOOK</span>
+      <button class="campaign-btn" data-campaign="reactivation" onclick="selectCampaign(this)">
+        <span class="campaign-dot"></span>Reactivation<span class="campaign-tag">AGED</span>
       </button>
-      <button class="campaign-btn" data-campaign="d2d" onclick="selectCampaign(this)">
-        <span class="campaign-dot"></span>D2D<span class="campaign-tag">BOOK</span>
-      </button>
-      <button class="campaign-btn" data-campaign="beforeinstall" onclick="selectCampaign(this)">
-        <span class="campaign-dot"></span>Before Install<span class="campaign-tag">REASSURE</span>
-      </button>
-      <button class="campaign-btn" data-campaign="referral request" onclick="selectCampaign(this)">
-        <span class="campaign-dot"></span>Referral<span class="campaign-tag">CAPTURE</span>
-      </button>
-      <button class="campaign-btn" data-campaign="" onclick="selectCampaign(this)">
-        <span class="campaign-dot"></span>No Campaign<span class="campaign-tag">F</span>
-      </button>
+
     </div>
     <div class="selected-display" id="selectedDisplay">
       <span>Tag:</span>
@@ -167,8 +156,7 @@
 </div>
 
 <script>
-  // Live token below. Keep this file LOCAL only. Rotate this token in GHL after the demo.
-  const API_KEY = 'pit-3089e93d-a820-443d-856e-30cd7c65c91d';
+  const API_KEY = 'pit-dfe4209a-637f-46fc-95cc-266a4234816f';
   const LOCATION_ID = '8w0u6rqmMplZQ8KvLtvw';
   const BASE_URL = 'https://services.leadconnectorhq.com';
   let selectedCampaign = null;
@@ -179,7 +167,7 @@
     btn.classList.add('selected');
     selectedCampaign = btn.dataset.campaign;
     const tag = document.getElementById('selectedTag');
-    tag.textContent = selectedCampaign === '' ? '(none — Flow F)' : selectedCampaign;
+    tag.textContent = selectedCampaign === '' ? '(none)' : selectedCampaign;
     document.getElementById('selectedDisplay').classList.add('visible');
   }
 
@@ -213,7 +201,7 @@
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || JSON.stringify(data));
       createdContactId = data.contact?.id;
-      const label = selectedCampaign || 'No Campaign (Flow F)';
+      const label = selectedCampaign || 'No Campaign';
       setStatus(`Contact created — tag: "${label}"`, 'success');
       document.getElementById('resetBtn').classList.add('active');
       document.getElementById('deletePhone').value = phone;
